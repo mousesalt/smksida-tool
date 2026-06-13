@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Posting Sekolah - INSTAGRAM</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Agar elemen sejajar di atas */
+            padding: 40px 20px;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        /* WADAH BARU UNTUK MEMBUAT LAYOUT KIRI DAN KANAN */
+        .main-container {
+            display: flex;
+            flex-direction: row;
+            gap: 40px; /* Jarak antara panel dan gambar */
+            align-items: flex-start;
+            justify-content: center;
+            flex-wrap: wrap; /* Otomatis ke bawah jika layar sempit/HP */
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* PANEL KIRI */
+        .control-panel {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            width: 380px; /* Ukuran disesuaikan agar pas di samping */
+            box-sizing: border-box;
+            text-align: center;
+            position: sticky; /* Membuat panel tetap di posisinya saat layar di-scroll */
+            top: 40px;
+        }
+
+        .control-panel input[type="file"] {
+            margin-top: 15px;
+            margin-bottom: 20px;
+            font-family: inherit;
+            width: 100%;
+        }
+
+        .export-btn {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .export-btn:hover { background-color: #2ecc71; }
+        .export-btn:active { transform: scale(0.98); }
+
+        /* PANEL KANAN (KARTU POSTING) */
+        .ig-post-card {
+            background-color: #ffffff;
+            width: 500px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        [contenteditable="true"] {
+            outline: none;
+            transition: background 0.2s;
+            border-radius: 4px;
+        }
+        
+        [contenteditable="true"]:hover, [contenteditable="true"]:focus {
+            background-color: #fff9c4;
+            cursor: text;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .logos {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .logos img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .school-name {
+            font-weight: 700;
+            font-size: 16px;
+            color: #2c3e50;
+            text-align: right;
+            line-height: 1.2;
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: 500px; 
+            background-color: #e9ecef;
+        }
+
+        .grid-wrapper {
+            display: grid;
+            width: 100%;
+            height: 100%;
+            gap: 3px; 
+            overflow: hidden;
+        }
+
+        /* Foto dibuat bisa digeser (grab) */
+        .grid-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover !important; 
+            object-position: center; 
+            display: block;
+            cursor: grab;
+        }
+
+        .grid-wrapper img:active {
+            cursor: grabbing;
+        }
+
+        .grid-1 { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+        .grid-2 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; }
+        .grid-3 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+        .grid-3 img:nth-child(1) { grid-row: 1 / 3; }
+        .grid-4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+
+        .card-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .activity-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 0 0 10px 0;
+            line-height: 1.3;
+        }
+
+        .activity-desc {
+            font-size: 14px;
+            color: #555;
+            margin: 0 0 15px 0;
+            line-height: 1.5;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tag-item {
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+            display: inline-block;
+        }
+
+        .tag-dkv { background-color: #e74c3c; }
+        .tag-busana { background-color: #2980b9; }
+
+        .contact-info {
+            padding-top: 15px;
+            border-top: 1px dashed #ccc;
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <div class="control-panel">
+            <h3 style="margin-top: 0; color: #1a1a1a;">Pengaturan Konten</h3>
+            <span style="font-size: 13px; color: #666;">Pilih 1-4 foto. <b>Klik dan tahan foto lalu geser mouse</b> untuk menyesuaikan posisi gambar yang terpotong.</span>
+            
+            <input type="file" id="fileInput" accept="image/*" multiple>
+            
+            <button id="downloadBtn" class="export-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Download Foto (Resolusi Tinggi)
+            </button>
+        </div>
+
+        <div class="ig-post-card" id="postCard">
+            <div class="card-header">
+                <div class="logos">
+                    <img src="logo-aceh.png" alt="Logo Pancacita">
+                    <img src="sida-logo.png" alt="Logo Sekolah">
+                </div>
+                <div class="school-name">
+                    <div @contenteditable="true">SMKS BP SIRAJUL HUDA AL-AZIZIYAH</div>
+                    <div @contenteditable="true" style="font-size: 12px; font-weight: 400; color: #7f8c8d;">KABUPATEN PIDIE</div>
+                </div>
+            </div>
+
+            <div class="image-container">
+                <div id="imageGrid" class="grid-wrapper grid-1">
+                    <img id="defaultImage" src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Foto">
+                </div>
+            </div>
+
+            <div class="card-body">
+                <h2 class="activity-title" contenteditable="true">Kolaborasi Lintas Jurusan</h2>
+                <p class="activity-desc" contenteditable="true">
+                    Kegiatan luar biasa hari ini, di mana kreativitas digital berpadu dengan karya rancang busana. Para siswa sangat antusias dalam mempraktikkan keterampilan mereka.
+                </p>
+                
+                <div class="tags-container">
+                    <div class="tag-item tag-busana" contenteditable="true">Tata Busana</div>
+                    <div class="tag-item tag-dkv" contenteditable="true">Desain Komunikasi Visual</div>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="contact-item" @contenteditable="true">
+                        📧 smksbpsida@gmail.com
+                    </div>
+                    <div class="contact-item" @contenteditable="true">
+                        📱 @smksida
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div> <script>
+        // Fungsi untuk membuat gambar bisa ditarik/digeser dengan mouse
+        function makeDraggable(img) {
+            let isDragging = false;
+            let startX, startY;
+            img.dataset.offsetX = 0;
+            img.dataset.offsetY = 0;
+
+            // Mencegah perilaku default browser saat menyeret gambar
+            img.ondragstart = function() { return false; };
+
+            img.addEventListener('mousedown', function(e) {
+                isDragging = true;
+                startX = e.clientX - parseFloat(img.dataset.offsetX);
+                startY = e.clientY - parseFloat(img.dataset.offsetY);
+                img.style.cursor = 'grabbing';
+            });
+
+            window.addEventListener('mousemove', function(e) {
+                if (!isDragging) return;
+                
+                let x = e.clientX - startX;
+                let y = e.clientY - startY;
+                
+                img.dataset.offsetX = x;
+                img.dataset.offsetY = y;
+                
+                // Memanipulasi posisi fokus gambar secara real-time
+                img.style.objectPosition = `calc(50% + ${x}px) calc(50% + ${y}px)`;
+            });
+
+            window.addEventListener('mouseup', function() {
+                isDragging = false;
+                img.style.cursor = 'grab';
+            });
+        }
+
+        // Jalankan fungsi drag pada gambar default
+        makeDraggable(document.getElementById('defaultImage'));
+
+        // Logika Upload Grid Gambar
+        document.getElementById("fileInput").addEventListener("change", function(event) {
+            const files = event.target.files;
+            const gridContainer = document.getElementById("imageGrid");
+            
+            if (files.length > 0) {
+                gridContainer.innerHTML = '';
+                
+                let imageCount = files.length;
+                if (imageCount > 4) {
+                    imageCount = 4; 
+                    alert("Untuk hasil grid terbaik, hanya 4 foto pertama yang ditampilkan.");
+                }
+
+                gridContainer.className = "grid-wrapper grid-" + imageCount;
+
+                let loadedImages = 0;
+                let base64Images = [];
+
+                for (let i = 0; i < imageCount; i++) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        base64Images[i] = e.target.result;
+                        loadedImages++;
+                        
+                        if(loadedImages === imageCount) {
+                            for(let j=0; j < imageCount; j++){
+                                const img = document.createElement("img");
+                                img.src = base64Images[j];
+                                
+                                // Aktifkan fitur geser untuk setiap foto yang baru diupload
+                                makeDraggable(img);
+                                
+                                gridContainer.appendChild(img);
+                            }
+                        }
+                    }
+                    reader.readAsDataURL(files[i]);
+                }
+            }
+        });
+
+        // Logika Export ke Foto Resolusi Tinggi
+        document.getElementById("downloadBtn").addEventListener("click", function() {
+            const card = document.getElementById("postCard");
+            const btn = this;
+            
+            const originalText = btn.innerHTML;
+            btn.innerHTML = "⏳ Memproses...";
+            btn.disabled = true;
+            
+            window.scrollTo(0,0);
+
+            html2canvas(card, {
+                scale: 3, 
+                useCORS: true,
+                allowTaint: false, 
+                backgroundColor: "#ffffff"
+            }).then(function(canvas) {
+                const link = document.createElement("a");
+                link.download = "Posting_Kegiatan_SMKS_BP_SIDA.png";
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }).catch(function(error) {
+                alert("Terjadi kesalahan! Pastikan Logo Sekolah (sida-logo.png) dan Logo Pancacita sudah menggunakan LINK ONLINE.");
+                console.error("Error html2canvas:", error);
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>

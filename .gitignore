@@ -1,0 +1,7 @@
+# Berkas data sekolah jangan diunggah
+*.csv
+*.roz
+*.xls
+*.xlsx
+*.zip
+.env*

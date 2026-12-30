@@ -1,0 +1,10 @@
+main{max-width:720px;padding-top:8px;padding-bottom:24px}
+label{display:block;margin:14px 0}label input,label select{display:block;width:100%;margin-top:4px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 12px}
+#info{overflow-x:auto}td input{width:100%;min-width:90px}th{position:static}
+@media (max-width:520px){
+ table,tbody,tr,td{display:block}td{border:0;padding:4px 0}tr:first-child{display:none}
+ tr{display:grid;grid-template-columns:1fr auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:8px}
+ td:nth-child(1){font-weight:700}td:nth-child(2)::after{content:" siswa"}
+ td:nth-child(3),td:nth-child(4){grid-column:1/-1}td:empty{display:none}
+ td button,#go{width:100%}}

@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
 :root {
   --primary: #0f766e;
   --primary-dark: #115e59;
@@ -959,3 +960,15 @@ tbody tr:hover { background: #f8fafc; }
 .surat-tabel th, .surat-tabel td { border: 1px solid #000; padding: 4px 8px; text-align: left; }
 .ttd { margin-left: 55%; break-inside: avoid; }
 @media print { @page { size: A4; margin: 18mm; } .surat { max-width: none; margin: 0; padding: 0; border: 0; } }
+
+/* ---- Tampilan selaras beranda ---- */
+:root{--primary:#5b2bb5;--primary-dark:#47209a;--primary-deep:#1d1145;--primary-soft:#e6dcfb;--primary-tint:#f5f0ff;--accent:#e4286f;--accent-soft:#ffe8f1;--bg:#fff8ef;--text:#1d1145;--text-muted:#5d5480;--border:#eadfce;--radius:24px;--radius-sm:14px}
+body{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;background:var(--bg)}
+h1,h2,h3,.page-title,.card-title{font-family:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif}
+.login-page{background:var(--bg)}
+.login-hero{background:#5b2bb5;color:#fff;border-bottom:14px solid #ffc53d}
+.sidebar{background:#1d1145}
+.sidebar-brand-tag,.user-meta span{color:#ffc53d}
+.btn{border-radius:99px;font-weight:800;min-height:40px}
+:focus-visible{outline:4px solid #ffc53d;outline-offset:2px}
+@media (max-width:600px){input,select,textarea{font-size:16px}}
